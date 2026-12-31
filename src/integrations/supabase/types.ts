@@ -27,6 +27,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           agent: string
           content: string
@@ -71,6 +72,7 @@ export type Database = {
           session_id: string
           target_agent: string | null
         }
+        ComputedFields: never
         Insert: {
           agent: string
           content?: string
@@ -109,6 +111,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           active_agent?: string
           created_at?: string
@@ -159,6 +162,7 @@ export type Database = {
           updated_at: string
           year_manufactured: number | null
         }
+        ComputedFields: never
         Insert: {
           aircraft_manufacturer?: string | null
           aircraft_model?: string | null
@@ -232,6 +236,7 @@ export type Database = {
           statute_cited: string | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           case_code: string
           case_id?: string
@@ -282,6 +287,7 @@ export type Database = {
           unique_aircraft: number | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           acreage?: number | null
           bbox_max_lat?: number | null
@@ -345,6 +351,7 @@ export type Database = {
           target_table: string | null
           total_records: number | null
         }
+        ComputedFields: never
         Insert: {
           completed_at?: string | null
           created_at?: string | null
@@ -377,34 +384,35 @@ export type Database = {
       }
       data_map_census: {
         Row: {
-          by_category: Json
+          by_category: NonNullable<Json>
           empty_tables: number
           id: string
           sha256_hash: string
           table_count: number
-          tables: Json
+          tables: NonNullable<Json>
           taken_at: string
           total_bytes: number
           total_rows: number
         }
+        ComputedFields: never
         Insert: {
-          by_category?: Json
+          by_category?: NonNullable<Json>
           empty_tables: number
           id?: string
           sha256_hash: string
           table_count: number
-          tables?: Json
+          tables?: NonNullable<Json>
           taken_at?: string
           total_bytes: number
           total_rows: number
         }
         Update: {
-          by_category?: Json
+          by_category?: NonNullable<Json>
           empty_tables?: number
           id?: string
           sha256_hash?: string
           table_count?: number
-          tables?: Json
+          tables?: NonNullable<Json>
           taken_at?: string
           total_bytes?: number
           total_rows?: number
@@ -414,7 +422,7 @@ export type Database = {
       discovered_evidence_sources: {
         Row: {
           added_to_investigation: boolean
-          column_summary: Json
+          column_summary: NonNullable<Json>
           created_at: string
           forensic_score: number
           id: string
@@ -424,9 +432,10 @@ export type Database = {
           schema_name: string
           table_name: string
         }
+        ComputedFields: never
         Insert: {
           added_to_investigation?: boolean
-          column_summary?: Json
+          column_summary?: NonNullable<Json>
           created_at?: string
           forensic_score?: number
           id?: string
@@ -438,7 +447,7 @@ export type Database = {
         }
         Update: {
           added_to_investigation?: boolean
-          column_summary?: Json
+          column_summary?: NonNullable<Json>
           created_at?: string
           forensic_score?: number
           id?: string
@@ -465,6 +474,7 @@ export type Database = {
           threat_classification: string | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           aliases?: string[] | null
           canonical_identifier: string
@@ -507,6 +517,7 @@ export type Database = {
           source_id: string
           source_table: string
         }
+        ComputedFields: never
         Insert: {
           forensic_event_id?: string | null
           link_confidence?: number | null
@@ -552,6 +563,7 @@ export type Database = {
           updated_at: string
           uploaded_at: string
         }
+        ComputedFields: never
         Insert: {
           content: string
           document_type?: string | null
@@ -590,6 +602,7 @@ export type Database = {
           source_id: string
           source_table: string
         }
+        ComputedFields: never
         Insert: {
           anchored_at?: string
           batch_id?: string | null
@@ -629,6 +642,7 @@ export type Database = {
           rule_applied: string | null
           source_hash: string | null
         }
+        ComputedFields: never
         Insert: {
           action: string
           audit_id?: string
@@ -692,6 +706,7 @@ export type Database = {
           tier: number
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           case_id: string
           chain_of_custody?: Json | null
@@ -750,6 +765,7 @@ export type Database = {
           tail_number_citation: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           frequent_oildale_operation?: boolean | null
@@ -804,6 +820,7 @@ export type Database = {
           stress_pct: number | null
           track_deg: number | null
         }
+        ComputedFields: never
         Insert: {
           aircraft_type?: string | null
           altitude_ft?: number | null
@@ -876,6 +893,7 @@ export type Database = {
           temporal_cluster_id: string | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           bradford_hill_score?: number | null
           chain_of_custody_hash?: string | null
@@ -934,6 +952,7 @@ export type Database = {
           value_a: string | null
           value_b: string | null
         }
+        ComputedFields: never
         Insert: {
           detected_at?: string
           field: string
@@ -969,7 +988,7 @@ export type Database = {
           citation: string | null
           created_at: string
           detected_at: string
-          evidence: Json
+          evidence: NonNullable<Json>
           far_text: string | null
           icao: string
           id: string
@@ -984,13 +1003,14 @@ export type Database = {
           sha256: string | null
           source_table: string | null
         }
+        ComputedFields: never
         Insert: {
           altitude_ft?: number | null
           callsign?: string | null
           citation?: string | null
           created_at?: string
           detected_at: string
-          evidence?: Json
+          evidence?: NonNullable<Json>
           far_text?: string | null
           icao: string
           id?: string
@@ -1011,7 +1031,7 @@ export type Database = {
           citation?: string | null
           created_at?: string
           detected_at?: string
-          evidence?: Json
+          evidence?: NonNullable<Json>
           far_text?: string | null
           icao?: string
           id?: string
@@ -1036,6 +1056,7 @@ export type Database = {
           id: string
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           department?: string | null
@@ -1064,6 +1085,7 @@ export type Database = {
           rule_name: string
           sql_condition: string
         }
+        ComputedFields: never
         Insert: {
           case_id?: string | null
           created_at?: string | null
@@ -1107,6 +1129,7 @@ export type Database = {
           metadata: Json | null
           token_estimate: number | null
         }
+        ComputedFields: never
         Insert: {
           chunk_index: number
           content: string
@@ -1157,6 +1180,7 @@ export type Database = {
           updated_at: string
           uploaded_by: string | null
         }
+        ComputedFields: never
         Insert: {
           chunk_count?: number | null
           created_at?: string
@@ -1211,6 +1235,7 @@ export type Database = {
           status: string
           value: string | null
         }
+        ComputedFields: never
         Insert: {
           confidence?: number
           context?: string | null
@@ -1256,8 +1281,9 @@ export type Database = {
           detection_ref: string
           id: string
           module: string
-          payload: Json
+          payload: NonNullable<Json>
         }
+        ComputedFields: never
         Insert: {
           bayes_factor?: number | null
           bradford_score?: number | null
@@ -1266,7 +1292,7 @@ export type Database = {
           detection_ref: string
           id?: string
           module: string
-          payload: Json
+          payload: NonNullable<Json>
         }
         Update: {
           bayes_factor?: number | null
@@ -1276,7 +1302,7 @@ export type Database = {
           detection_ref?: string
           id?: string
           module?: string
-          payload?: Json
+          payload?: NonNullable<Json>
         }
         Relationships: []
       }
@@ -1293,6 +1319,7 @@ export type Database = {
           suggested_fix: string | null
           table_name: string
         }
+        ComputedFields: never
         Insert: {
           column_ref?: string | null
           created_at?: string
@@ -1335,6 +1362,7 @@ export type Database = {
           total_violations: number | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           ai_threat_profile?: string | null
           avg_altitude?: number | null
@@ -1384,9 +1412,10 @@ export type Database = {
           subject_type: string
           superseded: boolean
           superseded_reason: string | null
-          supporting_sources: Json
+          supporting_sources: NonNullable<Json>
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           case_id?: string | null
           created_at?: string
@@ -1403,7 +1432,7 @@ export type Database = {
           subject_type?: string
           superseded?: boolean
           superseded_reason?: string | null
-          supporting_sources?: Json
+          supporting_sources?: NonNullable<Json>
           updated_at?: string
         }
         Update: {
@@ -1422,7 +1451,7 @@ export type Database = {
           subject_type?: string
           superseded?: boolean
           superseded_reason?: string | null
-          supporting_sources?: Json
+          supporting_sources?: NonNullable<Json>
           updated_at?: string
         }
         Relationships: [
@@ -1444,7 +1473,7 @@ export type Database = {
       }
       training_label_sweeps: {
         Row: {
-          counts: Json
+          counts: NonNullable<Json>
           created_at: string
           id: string
           result_sha256: string
@@ -1454,8 +1483,9 @@ export type Database = {
           scope: string
           window_days: number | null
         }
+        ComputedFields: never
         Insert: {
-          counts?: Json
+          counts?: NonNullable<Json>
           created_at?: string
           id?: string
           result_sha256: string
@@ -1466,7 +1496,7 @@ export type Database = {
           window_days?: number | null
         }
         Update: {
-          counts?: Json
+          counts?: NonNullable<Json>
           created_at?: string
           id?: string
           result_sha256?: string
@@ -1497,6 +1527,7 @@ export type Database = {
           superseded_reason: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           decided_by?: string | null
@@ -1538,11 +1569,11 @@ export type Database = {
       unmasked_hq_locations: {
         Row: {
           ai_assessment: string | null
-          aircraft_list: Json
+          aircraft_list: NonNullable<Json>
           cluster_center_lat: number
           cluster_center_lng: number
           created_at: string
-          cross_references: Json
+          cross_references: NonNullable<Json>
           first_visit: string | null
           hq_confidence_score: number
           id: string
@@ -1554,13 +1585,14 @@ export type Database = {
           updated_at: string
           visit_count: number
         }
+        ComputedFields: never
         Insert: {
           ai_assessment?: string | null
-          aircraft_list?: Json
+          aircraft_list?: NonNullable<Json>
           cluster_center_lat: number
           cluster_center_lng: number
           created_at?: string
-          cross_references?: Json
+          cross_references?: NonNullable<Json>
           first_visit?: string | null
           hq_confidence_score?: number
           id?: string
@@ -1574,11 +1606,11 @@ export type Database = {
         }
         Update: {
           ai_assessment?: string | null
-          aircraft_list?: Json
+          aircraft_list?: NonNullable<Json>
           cluster_center_lat?: number
           cluster_center_lng?: number
           created_at?: string
-          cross_references?: Json
+          cross_references?: NonNullable<Json>
           first_visit?: string | null
           hq_confidence_score?: number
           id?: string
@@ -1600,6 +1632,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           granted_at?: string | null
           granted_by?: string | null
@@ -1624,18 +1657,18 @@ export type Database = {
           captured_at_utc: string | null
           contact_count: number | null
           created_at: string
-          disagreements: Json
+          disagreements: NonNullable<Json>
           error: string | null
           file_fingerprint: string
           file_size: number | null
           filename: string
           id: string
-          map_labels: Json
+          map_labels: NonNullable<Json>
           masked_contact: boolean
           model: string | null
           needs_review: boolean
           provider: string | null
-          scene: Json
+          scene: NonNullable<Json>
           selected_callsign: string | null
           selected_hex: string | null
           selected_reg: string | null
@@ -1646,6 +1679,7 @@ export type Database = {
           updated_at: string
           uploaded_by: string | null
         }
+        ComputedFields: never
         Insert: {
           agreement_count?: number
           area_hint?: string | null
@@ -1653,18 +1687,18 @@ export type Database = {
           captured_at_utc?: string | null
           contact_count?: number | null
           created_at?: string
-          disagreements?: Json
+          disagreements?: NonNullable<Json>
           error?: string | null
           file_fingerprint: string
           file_size?: number | null
           filename: string
           id?: string
-          map_labels?: Json
+          map_labels?: NonNullable<Json>
           masked_contact?: boolean
           model?: string | null
           needs_review?: boolean
           provider?: string | null
-          scene?: Json
+          scene?: NonNullable<Json>
           selected_callsign?: string | null
           selected_hex?: string | null
           selected_reg?: string | null
@@ -1682,18 +1716,18 @@ export type Database = {
           captured_at_utc?: string | null
           contact_count?: number | null
           created_at?: string
-          disagreements?: Json
+          disagreements?: NonNullable<Json>
           error?: string | null
           file_fingerprint?: string
           file_size?: number | null
           filename?: string
           id?: string
-          map_labels?: Json
+          map_labels?: NonNullable<Json>
           masked_contact?: boolean
           model?: string | null
           needs_review?: boolean
           provider?: string | null
-          scene?: Json
+          scene?: NonNullable<Json>
           selected_callsign?: string | null
           selected_hex?: string | null
           selected_reg?: string | null
@@ -1727,6 +1761,7 @@ export type Database = {
           source_scan_id: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           auto_resolved?: boolean | null
           confidence_score?: number | null
@@ -1771,61 +1806,62 @@ export type Database = {
       }
       watchtower_daily_reports: {
         Row: {
-          active_aircraft: Json
+          active_aircraft: NonNullable<Json>
           active_aircraft_count: number
           ai_synthesis: string | null
           confirmed_threats: number
           created_at: string
           id: string
           monitored_count: number
-          pattern_summary: Json
+          pattern_summary: NonNullable<Json>
           report_date: string
           report_html: string | null
           report_id_code: string
           sha256_hash: string | null
           suspicious_count: number
-          threat_database: Json
+          threat_database: NonNullable<Json>
           threat_level: string
           updated_at: string
-          violations: Json
+          violations: NonNullable<Json>
         }
+        ComputedFields: never
         Insert: {
-          active_aircraft?: Json
+          active_aircraft?: NonNullable<Json>
           active_aircraft_count?: number
           ai_synthesis?: string | null
           confirmed_threats?: number
           created_at?: string
           id?: string
           monitored_count?: number
-          pattern_summary?: Json
+          pattern_summary?: NonNullable<Json>
           report_date: string
           report_html?: string | null
           report_id_code: string
           sha256_hash?: string | null
           suspicious_count?: number
-          threat_database?: Json
+          threat_database?: NonNullable<Json>
           threat_level?: string
           updated_at?: string
-          violations?: Json
+          violations?: NonNullable<Json>
         }
         Update: {
-          active_aircraft?: Json
+          active_aircraft?: NonNullable<Json>
           active_aircraft_count?: number
           ai_synthesis?: string | null
           confirmed_threats?: number
           created_at?: string
           id?: string
           monitored_count?: number
-          pattern_summary?: Json
+          pattern_summary?: NonNullable<Json>
           report_date?: string
           report_html?: string | null
           report_id_code?: string
           sha256_hash?: string | null
           suspicious_count?: number
-          threat_database?: Json
+          threat_database?: NonNullable<Json>
           threat_level?: string
           updated_at?: string
-          violations?: Json
+          violations?: NonNullable<Json>
         }
         Relationships: []
       }
@@ -1837,6 +1873,7 @@ export type Database = {
           row_count: number | null
           stage: string | null
         }
+        ComputedFields: never
         Relationships: []
       }
       v_watchtower_flag_groups: {
@@ -1857,6 +1894,7 @@ export type Database = {
           signature: string | null
           source_scan_id: string | null
         }
+        ComputedFields: never
         Insert: {
           confidence_score?: number | null
           created_at?: string | null
@@ -1902,8 +1940,11 @@ export type Database = {
         }
         Returns: boolean
       }
-      is_admin: { Args: never; Returns: boolean }
-      is_investigator_or_admin: { Args: never; Returns: boolean }
+      is_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
+      is_investigator_or_admin: {
+        Args: Record<PropertyKey, never>
+        Returns: boolean
+      }
       learning_monthly_counts: {
         Args: { months_back?: number }
         Returns: {

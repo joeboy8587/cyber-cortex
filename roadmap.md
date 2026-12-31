@@ -1,3 +1,8 @@
+# Single background live collector
+- [x] Replace the two refused overlapping schedules with one managed authenticated every-minute schedule; collector accepts the schedule credential or a signed-in investigator, never anonymous callers.
+- [x] Scheduled run stands down when another collector saved a poll in the last 45 seconds; raw observations are never dropped or deleted. Duplicate audit: 40 exact repeats in 54,771 rows, all within 10 seconds, preserved.
+- [ ] Wire SDR receiver tables into the tracker with source labels and freshness warnings (not started).
+
 # KCSO ownership tag correction
 - [x] Export a read-only four-aircraft raw-detection/FAA audit: 79 N528AM receipts, zero matching independent-raw receipts for the other three through 2026-11-22 10:16:04 UTC. Zero above-60,000-foot values in this scope; 73 numeric barometric altitudes and six ground contacts. Summary, full observations, notes and verified SHA-256 manifest saved to the existing FAA audit collection; no raw or historical records changed.
 - [x] Guard autonomous altitude means/deviations/ranges against missing/above-60,000-foot values without manufacturing 99,999-foot fallback measurements; retain genuine zero. Three altitude tests and eight ownership tests plus six raw-preservation tests pass. Deployed; full autonomous legacy-source scan not rerun.

@@ -66,3 +66,13 @@ export async function saveRawResponse(source: RawSource, response: Record<string
   }
   return status;
 }
+// The background schedule stands down when another collector (an open tracker)
+// saved a poll this recently, so two collectors never fetch the same minute.
+export const SCHEDULE_STAND_DOWN_MS = 45_000;
+export function recentPollCoversSchedule(latestReceivedAt: string | null | undefined, nowMs: number): boolean {
+  if (!latestReceivedAt) return false;
+  const at = Date.parse(latestReceivedAt);
+  if (!Number.isFinite(at)) return false;
+  const age = nowMs - at;
+  return age >= 0 && age < SCHEDULE_STAND_DOWN_MS;
+}

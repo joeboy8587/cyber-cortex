@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import { buildRawRows, saveRawResponse } from './rawDetections';
+import { buildRawRows, saveRawResponse, recentPollCoversSchedule } from './rawDetections';
 
 describe('independent raw feed', () => {
   test('raw JSON has no added flags, scores or FAA substitutions', async () => {
@@ -53,5 +53,18 @@ describe('independent raw feed', () => {
     expect(sizes).toEqual([200, 1]);
     expect(result.inserted).toBe(201);
     expect(result.error).toBeNull();
+  });
+});
+describe('single collector', () => {
+  const now = Date.parse('2026-12-31T10:00:00Z');
+  test('schedule stands down only when a poll was saved in the last 45 seconds', () => {
+    expect(recentPollCoversSchedule('2026-12-31T09:59:30Z', now)).toBe(true);
+    expect(recentPollCoversSchedule('2026-12-31T09:59:15Z', now)).toBe(false);
+    expect(recentPollCoversSchedule('2026-12-31T09:58:00Z', now)).toBe(false);
+  });
+  test('missing, unreadable or future timestamps never block collection', () => {
+    expect(recentPollCoversSchedule(null, now)).toBe(false);
+    expect(recentPollCoversSchedule('not a date', now)).toBe(false);
+    expect(recentPollCoversSchedule('2026-12-31T10:05:00Z', now)).toBe(false);
   });
 });

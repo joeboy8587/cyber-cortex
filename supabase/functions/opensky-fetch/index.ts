@@ -3,7 +3,8 @@ import postgres from "https://deno.land/x/postgresjs@v3.4.4/mod.js";
 import { crypto } from "https://deno.land/std@0.168.0/crypto/mod.ts";
 import { resolveFaaIdentities, decideIdentity } from "../_shared/faaIdentity.ts";
 import { createClient } from 'npm:@supabase/supabase-js@2';
-import { saveRawResponse, type RawSource, type RawWriteStatus } from '../_shared/rawDetections.ts';
+import { saveRawResponse, recentPollCoversSchedule, type RawSource, type RawWriteStatus } from '../_shared/rawDetections.ts';
+import { authenticateCronRequest } from '../_shared/cron-auth.ts';
 
 
 const corsHeaders = {
@@ -430,36 +431,57 @@ serve(async (req) => {
     const KERN_BOUNDS = { lamin: 35.20, lamax: 35.60, lomin: -119.25, lomax: -118.75 };
 
     if (action === 'fetchKernCounty' || action === 'fetchFlights') {
-      // Validate the caller before using the server-only raw-stream connector.
-      const token = req.headers.get('Authorization')?.replace(/^Bearer /, '');
-      const authUrl = Deno.env.get('SUPABASE_URL');
-      const anonKey = Deno.env.get('SUPABASE_ANON_KEY');
-      if (!token || !authUrl || !anonKey) {
-        return new Response(JSON.stringify({ error: 'Sign in to collect live detections.' }),
-          { status: 401, headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
+      // Validate the caller before using the server-only raw-stream connector:
+      // either the single managed background schedule or a signed-in investigator.
+      const scheduled = authenticateCronRequest(req) === null;
+      if (!scheduled) {
+        const token = req.headers.get('Authorization')?.replace(/^Bearer /, '');
+        const authUrl = Deno.env.get('SUPABASE_URL');
+        const anonKey = Deno.env.get('SUPABASE_ANON_KEY');
+        if (!token || !authUrl || !anonKey) {
+          return new Response(JSON.stringify({ error: 'Sign in to collect live detections.' }),
+            { status: 401, headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
+        }
+        const authClient = createClient(authUrl, anonKey, { global: { headers: { Authorization: `Bearer ${token}` } } });
+        const { data: claims, error: authError } = await authClient.auth.getClaims(token);
+        if (authError || !claims?.claims) {
+          return new Response(JSON.stringify({ error: 'Sign in to collect live detections.' }),
+            { status: 401, headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
+        }
       }
-      const authClient = createClient(authUrl, anonKey, { global: { headers: { Authorization: `Bearer ${token}` } } });
-      const { data: claims, error: authError } = await authClient.auth.getClaims(token);
-      if (authError || !claims?.claims) {
-        return new Response(JSON.stringify({ error: 'Sign in to collect live detections.' }),
-          { status: 401, headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
+      const rawStream = async (query: string, params: unknown[]) => {
+        const key = Deno.env.get('LOVABLE_API_KEY');
+        const connectionKey = Deno.env.get('NEON_API_KEY');
+        if (!key || !connectionKey) throw new Error('Raw stream connector is not configured');
+        const saved = await fetch('https://connector-gateway.lovable.dev/neon/sql', {
+          method: 'POST', headers: { Authorization: `Bearer ${key}`, 'X-Connection-Api-Key': connectionKey, 'Content-Type': 'application/json' },
+          body: JSON.stringify({ query, params }),
+        });
+        if (!saved.ok) {
+          const details = await saved.text();
+          throw new Error(`Raw stream request failed [${saved.status}]: ${details}. Check saved rows before retrying.`);
+        }
+        return await saved.json();
+      };
+      // One collector at a time: the schedule stands down while an open tracker
+      // is already saving fresh polls. A failed check never blocks collection.
+      if (scheduled) {
+        try {
+          const latest = await rawStream(
+            'select to_json(received_at) as received_at_iso from public.live_flight_detections_raw order by received_at desc limit $1', [1]);
+          const latestIso = latest?.rows?.[0]?.received_at_iso ?? null;
+          if (recentPollCoversSchedule(latestIso, Date.now())) {
+            console.log(`Scheduled collection skipped: a poll was saved at ${latestIso}`);
+            return new Response(JSON.stringify({ skipped: true, reason: 'recent_poll', latestPollAt: latestIso }),
+              { headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
+          }
+        } catch (e) {
+          console.warn('Recent-poll check failed; collecting anyway:', e instanceof Error ? e.message : e);
+        }
       }
       const rawWrite: RawWriteStatus = { attempted: 0, inserted: 0, polls: [], error: null };
       const captureRaw = async (source: RawSource, response: Record<string, unknown>) => {
-        const result = await saveRawResponse(source, response, new Date().toISOString(), async (query, params) => {
-          const key = Deno.env.get('LOVABLE_API_KEY');
-          const connectionKey = Deno.env.get('NEON_API_KEY');
-          if (!key || !connectionKey) throw new Error('Raw stream connector is not configured');
-          const saved = await fetch('https://connector-gateway.lovable.dev/neon/sql', {
-            method: 'POST', headers: { Authorization: `Bearer ${key}`, 'X-Connection-Api-Key': connectionKey, 'Content-Type': 'application/json' },
-            body: JSON.stringify({ query, params }),
-          });
-          if (!saved.ok) {
-            const details = await saved.text();
-            throw new Error(`Raw stream write failed [${saved.status}]: ${details}. Check saved rows before retrying.`);
-          }
-          return await saved.json();
-        });
+        const result = await saveRawResponse(source, response, new Date().toISOString(), rawStream);
         rawWrite.attempted += result.attempted;
         rawWrite.inserted += result.inserted;
         rawWrite.polls.push(...result.polls);
